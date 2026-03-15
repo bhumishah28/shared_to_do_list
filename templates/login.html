@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Shared To-Do{% endblock %}
+
+{% block content %}
+
+<section class="auth-wrap">
+<article class="auth-card">
+<p class="eyebrow">Welcome Back</p>
+<h1 class="auth-title">Log in to your workspace</h1>
+<p class="auth-subtitle">Plan personal and shared tasks with your team.</p>
+
+<form method="POST">
+<div class="stack-form">
+<label class="field-label">Username</label>
+<input type="text" name="username" class="text-input" required>
+
+<label class="field-label">Password</label>
+<input type="password" name="password" class="text-input" required>
+
+<button class="btn btn-primary" type="submit">Login</button>
+</div>
+
+<p class="auth-alt">New here? <a href="{{ url_for('signup') }}">Create an account</a></p>
+</form>
+</article>
+</section>
+
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Shared To-Do{% endblock %}
+
+{% block content %}
+
+<section class="hero-panel">
+<p class="eyebrow">Welcome back</p>
+<h1 class="hero-title">{{ current_user.username }}'s Workspace</h1>
+<p class="hero-subtitle">Create lists, track tasks, and collaborate with your team in one place.</p>
+</section>
+
+<section class="card create-card">
+<h2>Create a New List</h2>
+<form method="POST" action="{{ url_for('create_list') }}" class="inline-form">
+<input name="title" class="text-input" placeholder="Project, groceries, sprint goals..." required minlength="2">
+<button class="btn btn-primary">Create List</button>
+</form>
+</section>
+
+<section class="split-layout">
+<article class="card">
+<div class="card-head">
+<h3>My Lists</h3>
+<span class="pill">{{ owned_lists|length }}</span>
+</div>
+
+{% if owned_lists %}
+<ul class="list-clean">
+{% for list in owned_lists %}
+<li class="list-row">
+<a class="list-link" href="{{ url_for('view_list', list_id=list.id) }}">{{ list.title }}</a>
+<form method="POST" action="{{ url_for('delete_list', list_id=list.id) }}" onsubmit="return confirm('Delete this list and all tasks?');">
+<button class="btn btn-sm btn-danger" type="submit">Delete</button>
+</form>
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="empty-state">No lists yet. Create your first shared plan above.</p>
+{% endif %}
+</article>
+
+<article class="card">
+<div class="card-head">
+<h3>Shared With Me</h3>
+<span class="pill pill-soft">{{ shared_lists|length }}</span>
+</div>
+
+{% if shared_lists %}
+<ul class="list-clean">
+{% for list in shared_lists %}
+<li class="list-row">
+<a class="list-link" href="{{ url_for('view_list', list_id=list.id) }}">{{ list.title }}</a>
+<span class="meta-tag">Shared</span>
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="empty-state">No shared lists yet. Ask a teammate to invite you.</p>
+{% endif %}
+</article>
+</section>
+
+{% endblock %}

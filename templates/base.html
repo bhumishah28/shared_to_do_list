@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Shared To-Do{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="background-grid" aria-hidden="true"></div>
+
+<nav class="topbar">
+<div class="topbar-inner">
+<a class="brand" href="{{ url_for('home') }}">Shared To-Do</a>
+
+{% if session.get('user_id') %}
+<div class="topbar-actions">
+<a class="btn btn-ghost" href="{{ url_for('dashboard') }}">Dashboard</a>
+<a class="btn btn-danger" href="{{ url_for('logout') }}">Logout</a>
+</div>
+{% endif %}
+</div>
+</nav>
+
+<main class="page-shell">
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<section class="flash-stack">
+{% for category, message in messages %}
+<article class="flash flash-{{ category }}">{{ message }}</article>
+{% endfor %}
+</section>
+{% endif %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+</main>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

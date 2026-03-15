@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}{{ todo_list.title }} | Shared To-Do{% endblock %}
+
+{% block content %}
+
+<section class="hero-panel compact">
+<div class="hero-row">
+<div>
+<p class="eyebrow">List Details</p>
+<h1 class="hero-title">{{ todo_list.title }}</h1>
+<p class="hero-subtitle">Owner: {{ owner_name }}{% if not is_owner %} · You have shared access{% endif %}</p>
+</div>
+<a class="btn btn-ghost" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</div>
+</section>
+
+<section class="split-layout split-30-70">
+<article class="card">
+<h3>Add a Task</h3>
+<form method="POST" action="{{ url_for('add_task', list_id=list_id) }}" class="stack-form">
+<input name="title" class="text-input" placeholder="What needs to be done?" required>
+<button class="btn btn-primary" type="submit">Add Task</button>
+</form>
+
+{% if is_owner %}
+<hr class="divider">
+<h3>Share List</h3>
+<form method="POST" action="{{ url_for('share_list', list_id=list_id) }}" class="stack-form">
+<input name="username" class="text-input" placeholder="Enter username" required>
+<button class="btn btn-accent" type="submit">Invite User</button>
+</form>
+{% else %}
+<p class="hint">Only the owner can share this list.</p>
+{% endif %}
+</article>
+
+<article class="card">
+<div class="card-head">
+<h3>Tasks</h3>
+<span class="pill">{{ tasks|length }}</span>
+</div>
+
+{% if tasks %}
+<ul class="task-list">
+{% for task in tasks %}
+<li class="task-item {% if task.completed %}done{% endif %}">
+<div class="task-main">
+<p class="task-title">{{ task.title }}</p>
+<p class="task-status">{% if task.completed %}Completed{% else %}In progress{% endif %}</p>
+</div>
+
+<div class="task-actions">
+<form method="POST" action="{{ url_for('toggle', task_id=task.id) }}">
+<button class="btn btn-sm btn-ghost" type="submit">{% if task.completed %}Undo{% else %}Done{% endif %}</button>
+</form>
+<form method="POST" action="{{ url_for('delete_task', task_id=task.id) }}" onsubmit="return confirm('Delete this task?');">
+<button class="btn btn-sm btn-danger" type="submit">Delete</button>
+</form>
+</div>
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="empty-state">No tasks yet. Add one from the left panel.</p>
+{% endif %}
+</article>
+</section>
+
+{% endblock %}
